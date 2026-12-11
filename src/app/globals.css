@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  /* Ink neutral ramp (unslop cool/water world) */
+  --bg-page: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-raised: #eceff4;
+
+  /* Dark Midnight Ink + Temporal-10 Grainient surfaces */
+  --bg-bay: #05091a;
+  --bg-bay-card: #0b122b;
+  --bg-bay-raised: #131c3f;
+
+  --text-primary: #111827;
+  --text-secondary: #4b5565;
+  --text-muted: #647084;
+
+  --text-bay-primary: #f3f6fb;
+  --text-bay-secondary: #c2cfe6;
+  --text-bay-muted: #8a9bc0;
+
+  --border-hairline: rgba(17, 24, 39, 0.09);
+  --border-strong: rgba(17, 24, 39, 0.2);
+  --border-bay-hairline: rgba(243, 246, 251, 0.14);
+
+  /* Single confident accent derived from Temporal-10 hydro cobalt */
+  --accent: #0d52c4;
+  --accent-hover: #093fa0;
+  --accent-soft: #e8f0fc;
+  --accent-on-dark: #7db8ff;
+
+  --positive: #15803d;
+  --negative: #b91c1c;
+}
+
+@theme inline {
+  --color-background: var(--bg-page);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-display: var(--font-serif-display), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Temporal-10 inspired dark cobalt/cerulean/midnight tonal mesh */
+.grainient-temporal-10 {
+  background-color: #05091a;
+  background-image:
+    radial-gradient(68% 82% at 88% 12%, rgba(143, 194, 248, 0.42) 0%, rgba(15, 86, 198, 0.36) 38%, transparent 72%),
+    radial-gradient(56% 70% at 12% 94%, rgba(92, 152, 232, 0.34) 0%, rgba(10, 65, 162, 0.28) 44%, transparent 74%),
+    linear-gradient(132deg, #040717 0%, #07153d 48%, #0a3c96 100%);
+}
+
+/* Subtle fine film grain matching grainient.supply without raster assets */
+.grainient-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
